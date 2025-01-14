@@ -17,8 +17,8 @@ export const getWeekDates = (date: string): string[] => {
   });
 };
 
-export const getItemsForToday = () => {
-  const currentDate: string = format(new Date(), "yyyy-MM-dd");
+export const getItemsForTomorrow = () => {
+  const currentDate: string = format(addDays(new Date(), 1), "yyyy-MM-dd");
   return calendarData[currentDate] || [];
 };
 

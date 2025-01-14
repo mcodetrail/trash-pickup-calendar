@@ -2,7 +2,7 @@ import React from "react";
 import { Calendar } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-  getItemsForToday,
+  getItemsForTomorrow,
   getItemsForWeek,
   getTodayFormat,
   getWeekdayByIndex,
@@ -43,8 +43,8 @@ const WasteScheduleApp = () => {
           <div className="flex items-center justify-center gap-5 bg-gray-800 rounded-lg p-4 mb-6 border border-gray-700">
             <Calendar className="w-6 h-6 text-gray-300" />
             <div className="grid grid-cols-2 gap-5 w-full">
-              {getItemsForToday().length > 0 ? (
-                getItemsForToday().map((item, i) => {
+              {getItemsForTomorrow().length > 0 ? (
+                getItemsForTomorrow().map((item, i) => {
                   return (
                     <div
                       key={i}
