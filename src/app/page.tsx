@@ -29,15 +29,18 @@ const WasteScheduleApp = () => {
   }
 
   return (
-    <div className="max-w-md mx-auto p-2 bg-gray-950 min-h-screen">
+    <div className="max-w-md mx-auto p-2 pb-10 bg-gray-950 min-h-screen">
       <Card className="mb-6 bg-gray-900 border-gray-800">
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl font-bold text-center text-gray-100">
             Raccolta Differenziata
           </CardTitle>
+          <div className="text-center text-gray-100 mb-5 mt-5">
+            {getTodayFormat()}
+          </div>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-start gap-5 bg-gray-800 rounded-lg p-4 mb-6 border border-gray-700">
+          <div className="flex items-center justify-center gap-5 bg-gray-800 rounded-lg p-4 mb-6 border border-gray-700">
             <Calendar className="w-6 h-6 text-gray-300" />
             <div className="grid grid-cols-2 gap-5 w-full">
               {getItemsForToday().length > 0 ? (
@@ -87,9 +90,6 @@ const WasteScheduleApp = () => {
             ))}
           </div>
         </CardContent>
-        <div className="text-center text-gray-100 mb-5 mt-5">
-          {getTodayFormat()}
-        </div>
       </Card>
     </div>
   );
