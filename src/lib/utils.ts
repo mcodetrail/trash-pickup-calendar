@@ -22,6 +22,11 @@ export const getItemsForTomorrow = () => {
   return calendarData[currentDate] || [];
 };
 
+export const getItemsForDate = (date: Date) => {
+  const currentDate: string = format(addDays(date, 1), "yyyy-MM-dd");
+  return calendarData[currentDate] || [];
+};
+
 export const getItemsForWeek = () => {
   const currentDate: string = format(new Date(), "yyyy-MM-dd");
   const weekDates = getWeekDates(currentDate);
@@ -42,3 +47,8 @@ export const getTodayFormat = () =>
   format(new Date(), "EEEE d MMMM yyyy", { locale: it }).replace(/\b\w/g, (c) =>
     c.toUpperCase()
   );
+
+  export const getDateFormat = (date: Date) =>
+    format(date, "EEEE d MMMM yyyy", { locale: it }).replace(/\b\w/g, (c) =>
+      c.toUpperCase()
+    );
