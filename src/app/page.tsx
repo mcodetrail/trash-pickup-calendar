@@ -12,6 +12,7 @@ import {
 } from "@/lib/utils";
 import { Trash2, Newspaper, Milk, Martini, Bone } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
+import { it } from "date-fns/locale"
 
 enum Steps {
   HOME,
@@ -116,6 +117,8 @@ const WasteScheduleApp = () => {
                   selected={date}
                   onSelect={setDate}
                   className="rounded-md border"
+                  locale={it}
+                  lang="it"
                 />
               </div>
               <div className="text-center text-gray-100">

@@ -13,22 +13,22 @@ export const getWeekDates = (date: string): string[] => {
   const weekStart = startOfWeek(currentDateObj, { weekStartsOn: 1 });
   return Array.from({ length: 7 }, (_, i) => {
     const day = addDays(weekStart, i);
-    return format(day, "yyyy-MM-dd");
+    return format(day, "yyyy-MM-dd", { locale: it });
   });
 };
 
 export const getItemsForTomorrow = () => {
-  const currentDate: string = format(addDays(new Date(), 1), "yyyy-MM-dd");
+  const currentDate: string = format(addDays(new Date(), 1), "yyyy-MM-dd", { locale: it });
   return calendarData[currentDate] || [];
 };
 
 export const getItemsForDate = (date: Date) => {
-  const currentDate: string = format(addDays(date, 1), "yyyy-MM-dd");
+  const currentDate: string = format(date, "yyyy-MM-dd", { locale: it });
   return calendarData[currentDate] || [];
 };
 
 export const getItemsForWeek = () => {
-  const currentDate: string = format(new Date(), "yyyy-MM-dd");
+  const currentDate: string = format(new Date(), "yyyy-MM-dd", {locale: it});
   const weekDates = getWeekDates(currentDate);
   return weekDates.map((date) => calendarData[date] || []);
 };
@@ -48,7 +48,7 @@ export const getTodayFormat = () =>
     c.toUpperCase()
   );
 
-  export const getDateFormat = (date: Date) =>
-    format(date, "EEEE d MMMM yyyy", { locale: it }).replace(/\b\w/g, (c) =>
-      c.toUpperCase()
-    );
+export const getDateFormat = (date: Date) =>
+  format(date, "EEEE d MMMM yyyy", { locale: it }).replace(/\b\w/g, (c) =>
+    c.toUpperCase()
+  );
