@@ -1,408 +1,117 @@
-// TypeScript interfaces
-export interface WasteType {
-  label: string;
-  color: string;
-}
+// Raccolta Differenziata Porta a Porta — Grottazzolina (AP)
+// Calendario 2026–2027 generato dal pattern ufficiale settimanale
+//
+// Pattern settimanale:
+//   Domenica  → nessuna raccolta
+//   Lunedì    → Umido Organico
+//   Martedì   → Carta e Cartone
+//   Mercoledì → Plastica
+//   Giovedì   → Umido Organico
+//   Venerdì   → Secco Non Riciclabile
+//   Sabato    → Umido Organico + Vetro e Metalli
+//
+// Festività: il giorno di raccolta viene saltato e recuperato il primo
+// giorno lavorativo successivo (lunedì–sabato, non festivo).
+//
+// Esempio: 15/08 (Ferragosto, sabato) → recupero lunedì 17/08.
 
 export type CalendarData = {
   [key: string]: string[];
 };
 
-export const calendarData: CalendarData = {
-  "2025-01-01": [],
-  "2025-01-02": ["Umido", "Plastica"],
-  "2025-01-03": ["Secco"],
-  "2025-01-04": ["Vetro", "Umido"],
-  "2025-01-05": [],
-  "2025-01-06": [],
-  "2025-01-07": ["Carta", "Umido"],
-  "2025-01-08": ["Plastica"],
-  "2025-01-09": ["Umido"],
-  "2025-01-10": ["Secco"],
-  "2025-01-11": ["Vetro", "Umido"],
-  "2025-01-12": [],
-  "2025-01-13": ["Umido"],
-  "2025-01-14": ["Carta"],
-  "2025-01-15": ["Plastica"],
-  "2025-01-16": ["Umido"],
-  "2025-01-17": ["Secco"],
-  "2025-01-18": ["Vetro", "Umido"],
-  "2025-01-19": [],
-  "2025-01-20": ["Umido"],
-  "2025-01-21": ["Carta"],
-  "2025-01-22": ["Plastica"],
-  "2025-01-23": ["Umido"],
-  "2025-01-24": ["Secco"],
-  "2025-01-25": ["Vetro", "Umido"],
-  "2025-01-26": [],
-  "2025-01-27": ["Umido"],
-  "2025-01-28": ["Carta"],
-  "2025-01-29": ["Plastica"],
-  "2025-01-30": ["Umido"],
-  "2025-01-31": ["Secco"],
-  "2025-02-01": ["Vetro", "Umido"],
-  "2025-02-02": [],
-  "2025-02-03": ["Umido"],
-  "2025-02-04": ["Carta"],
-  "2025-02-05": ["Plastica"],
-  "2025-02-06": ["Umido"],
-  "2025-02-07": ["Secco"],
-  "2025-02-08": ["Vetro", "Umido"],
-  "2025-02-09": [],
-  "2025-02-10": ["Umido"],
-  "2025-02-11": ["Carta"],
-  "2025-02-12": ["Plastica"],
-  "2025-02-13": ["Umido"],
-  "2025-02-14": ["Secco"],
-  "2025-02-15": ["Vetro", "Umido"],
-  "2025-02-16": [],
-  "2025-02-17": ["Umido"],
-  "2025-02-18": ["Carta"],
-  "2025-02-19": ["Plastica"],
-  "2025-02-20": ["Umido"],
-  "2025-02-21": ["Secco"],
-  "2025-02-22": ["Vetro", "Umido"],
-  "2025-02-23": [],
-  "2025-02-24": ["Umido"],
-  "2025-02-25": ["Carta"],
-  "2025-02-26": ["Plastica"],
-  "2025-02-27": ["Umido"],
-  "2025-02-28": ["Secco"],
-  "2025-03-01": ["Vetro", "Umido"],
-  "2025-03-02": [],
-  "2025-03-03": ["Umido"],
-  "2025-03-04": ["Carta"],
-  "2025-03-05": ["Plastica"],
-  "2025-03-06": ["Umido"],
-  "2025-03-07": ["Secco"],
-  "2025-03-08": ["Vetro", "Umido"],
-  "2025-03-09": [],
-  "2025-03-10": ["Umido"],
-  "2025-03-11": ["Carta"],
-  "2025-03-12": ["Plastica"],
-  "2025-03-13": ["Umido"],
-  "2025-03-14": ["Secco"],
-  "2025-03-15": ["Vetro", "Umido"],
-  "2025-03-16": [],
-  "2025-03-17": ["Umido"],
-  "2025-03-18": ["Carta"],
-  "2025-03-19": ["Plastica"],
-  "2025-03-20": ["Umido"],
-  "2025-03-21": ["Secco"],
-  "2025-03-22": ["Vetro", "Umido"],
-  "2025-03-23": [],
-  "2025-03-24": ["Umido"],
-  "2025-03-25": ["Carta"],
-  "2025-03-26": ["Plastica"],
-  "2025-03-27": ["Umido"],
-  "2025-03-28": ["Secco"],
-  "2025-03-29": ["Vetro", "Umido"],
-  "2025-03-30": [],
-  "2025-03-31": ["Umido"],
-  "2025-04-01": ["Carta"],
-  "2025-04-02": ["Plastica"],
-  "2025-04-03": ["Umido"],
-  "2025-04-04": ["Secco"],
-  "2025-04-05": ["Vetro", "Umido"],
-  "2025-04-06": [],
-  "2025-04-07": ["Umido"],
-  "2025-04-08": ["Carta"],
-  "2025-04-09": ["Plastica"],
-  "2025-04-10": ["Umido"],
-  "2025-04-11": ["Secco"],
-  "2025-04-12": ["Vetro", "Umido"],
-  "2025-04-13": [],
-  "2025-04-14": ["Umido"],
-  "2025-04-15": ["Carta"],
-  "2025-04-16": ["Plastica"],
-  "2025-04-17": ["Umido"],
-  "2025-04-18": ["Secco"],
-  "2025-04-19": ["Vetro", "Umido"],
-  "2025-04-20": [],
-  "2025-04-21": ["Umido"],
-  "2025-04-22": ["Carta"],
-  "2025-04-23": ["Plastica"],
-  "2025-04-24": ["Umido"],
-  "2025-04-25": [],
-  "2025-04-26": ["Vetro", "Umido", "Secco"],
-  "2025-04-27": [],
-  "2025-04-28": ["Umido"],
-  "2025-04-29": ["Carta"],
-  "2025-04-30": ["Plastica", "Umido"],
-  "2025-05-01": [],
-  "2025-05-02": ["Secco"],
-  "2025-05-03": ["Vetro", "Umido"],
-  "2025-05-04": [],
-  "2025-05-05": ["Umido"],
-  "2025-05-06": ["Carta"],
-  "2025-05-07": ["Plastica"],
-  "2025-05-08": ["Umido"],
-  "2025-05-09": ["Secco"],
-  "2025-05-10": ["Vetro", "Umido"],
-  "2025-05-11": [],
-  "2025-05-12": ["Umido"],
-  "2025-05-13": ["Carta"],
-  "2025-05-14": ["Plastica"],
-  "2025-05-15": ["Umido"],
-  "2025-05-16": ["Secco"],
-  "2025-05-17": ["Vetro", "Umido"],
-  "2025-05-18": [],
-  "2025-05-19": ["Umido"],
-  "2025-05-20": ["Carta"],
-  "2025-05-21": ["Plastica"],
-  "2025-05-22": ["Umido"],
-  "2025-05-23": ["Secco"],
-  "2025-05-24": ["Vetro", "Umido"],
-  "2025-05-25": [],
-  "2025-05-26": ["Umido"],
-  "2025-05-27": ["Carta"],
-  "2025-05-28": ["Plastica"],
-  "2025-05-29": ["Umido"],
-  "2025-05-30": ["Secco"],
-  "2025-05-31": ["Vetro", "Umido"],
-  "2025-06-01": [],
-  "2025-06-02": [],
-  "2025-06-03": ["Carta", "Umido"],
-  "2025-06-04": ["Plastica"],
-  "2025-06-05": ["Umido"],
-  "2025-06-06": ["Secco"],
-  "2025-06-07": ["Vetro", "Umido"],
-  "2025-06-08": [],
-  "2025-06-09": ["Umido"],
-  "2025-06-10": ["Carta"],
-  "2025-06-11": ["Plastica"],
-  "2025-06-12": ["Umido"],
-  "2025-06-13": ["Secco"],
-  "2025-06-14": ["Vetro", "Umido"],
-  "2025-06-15": [],
-  "2025-06-16": ["Umido"],
-  "2025-06-17": ["Carta"],
-  "2025-06-18": ["Plastica"],
-  "2025-06-19": ["Umido"],
-  "2025-06-20": ["Secco"],
-  "2025-06-21": ["Vetro", "Umido"],
-  "2025-06-22": [],
-  "2025-06-23": ["Umido"],
-  "2025-06-24": ["Carta"],
-  "2025-06-25": ["Plastica"],
-  "2025-06-26": ["Umido"],
-  "2025-06-27": ["Secco"],
-  "2025-06-28": ["Vetro", "Umido"],
-  "2025-06-29": [],
-  "2025-06-30": ["Umido"],
-  "2025-07-01": ["Carta"],
-  "2025-07-02": ["Plastica"],
-  "2025-07-03": ["Umido"],
-  "2025-07-04": ["Secco"],
-  "2025-07-05": ["Vetro", "Umido"],
-  "2025-07-06": [],
-  "2025-07-07": ["Umido"],
-  "2025-07-08": ["Carta"],
-  "2025-07-09": ["Plastica"],
-  "2025-07-10": ["Umido"],
-  "2025-07-11": ["Secco"],
-  "2025-07-12": ["Vetro", "Umido"],
-  "2025-07-13": [],
-  "2025-07-14": ["Umido"],
-  "2025-07-15": ["Carta"],
-  "2025-07-16": ["Plastica"],
-  "2025-07-17": ["Umido"],
-  "2025-07-18": ["Secco"],
-  "2025-07-19": ["Vetro", "Umido"],
-  "2025-07-20": [],
-  "2025-07-21": ["Umido"],
-  "2025-07-22": ["Carta"],
-  "2025-07-23": ["Plastica"],
-  "2025-07-24": ["Umido"],
-  "2025-07-25": ["Secco"],
-  "2025-07-26": ["Vetro", "Umido"],
-  "2025-07-27": [],
-  "2025-07-28": ["Umido"],
-  "2025-07-29": ["Carta"],
-  "2025-07-30": ["Plastica"],
-  "2025-07-31": ["Umido"],
-  "2025-08-01": ["Secco"],
-  "2025-08-02": ["Vetro", "Umido"],
-  "2025-08-03": [],
-  "2025-08-04": ["Umido"],
-  "2025-08-05": ["Carta"],
-  "2025-08-06": ["Plastica"],
-  "2025-08-07": ["Umido"],
-  "2025-08-08": ["Secco"],
-  "2025-08-09": ["Vetro", "Umido"],
-  "2025-08-10": [],
-  "2025-08-11": ["Umido"],
-  "2025-08-12": ["Carta"],
-  "2025-08-13": ["Plastica"],
-  "2025-08-14": ["Umido"],
-  "2025-08-15": [],
-  "2025-08-16": ["Vetro", "Umido", "Secco"],
-  "2025-08-17": [],
-  "2025-08-18": ["Umido"],
-  "2025-08-19": ["Carta"],
-  "2025-08-20": ["Plastica"],
-  "2025-08-21": ["Umido"],
-  "2025-08-22": ["Secco"],
-  "2025-08-23": ["Vetro", "Umido"],
-  "2025-08-24": [],
-  "2025-08-25": ["Umido"],
-  "2025-08-26": ["Carta"],
-  "2025-08-27": ["Plastica"],
-  "2025-08-28": ["Umido"],
-  "2025-08-29": ["Secco"],
-  "2025-08-30": ["Vetro", "Umido"],
-  "2025-08-31": [],
-  "2025-09-01": ["Umido"],
-  "2025-09-02": ["Carta"],
-  "2025-09-03": ["Plastica"],
-  "2025-09-04": ["Umido"],
-  "2025-09-05": ["Secco"],
-  "2025-09-06": ["Vetro", "Umido"],
-  "2025-09-07": [],
-  "2025-09-08": ["Umido"],
-  "2025-09-09": ["Carta"],
-  "2025-09-10": ["Plastica"],
-  "2025-09-11": ["Umido"],
-  "2025-09-12": ["Secco"],
-  "2025-09-13": ["Vetro", "Umido"],
-  "2025-09-14": [],
-  "2025-09-15": ["Umido"],
-  "2025-09-16": ["Carta"],
-  "2025-09-17": ["Plastica"],
-  "2025-09-18": ["Umido"],
-  "2025-09-19": ["Secco"],
-  "2025-09-20": ["Vetro", "Umido"],
-  "2025-09-21": [],
-  "2025-09-22": ["Umido"],
-  "2025-09-23": ["Carta"],
-  "2025-09-24": ["Plastica"],
-  "2025-09-25": ["Umido"],
-  "2025-09-26": ["Secco"],
-  "2025-09-27": ["Vetro", "Umido"],
-  "2025-09-28": [],
-  "2025-09-29": ["Umido"],
-  "2025-09-30": ["Carta"],
-  "2025-10-01": ["Plastica"],
-  "2025-10-02": ["Umido"],
-  "2025-10-03": ["Secco"],
-  "2025-10-04": ["Vetro", "Umido"],
-  "2025-10-05": [],
-  "2025-10-06": ["Umido"],
-  "2025-10-07": ["Carta"],
-  "2025-10-08": ["Plastica"],
-  "2025-10-09": ["Umido"],
-  "2025-10-10": ["Secco"],
-  "2025-10-11": ["Vetro", "Umido"],
-  "2025-10-12": [],
-  "2025-10-13": ["Umido"],
-  "2025-10-14": ["Carta"],
-  "2025-10-15": ["Plastica"],
-  "2025-10-16": ["Umido"],
-  "2025-10-17": ["Secco"],
-  "2025-10-18": ["Vetro", "Umido"],
-  "2025-10-19": [],
-  "2025-10-20": ["Umido"],
-  "2025-10-21": ["Carta"],
-  "2025-10-22": ["Plastica"],
-  "2025-10-23": ["Umido"],
-  "2025-10-24": ["Secco"],
-  "2025-10-25": ["Vetro", "Umido"],
-  "2025-10-26": [],
-  "2025-10-27": ["Umido"],
-  "2025-10-28": ["Carta"],
-  "2025-10-29": ["Plastica"],
-  "2025-10-30": ["Umido"],
-  "2025-10-31": ["Secco"],
-  "2025-11-01": ["Vetro", "Umido"],
-  "2025-11-02": [],
-  "2025-11-03": ["Umido"],
-  "2025-11-04": ["Carta"],
-  "2025-11-05": ["Plastica"],
-  "2025-11-06": ["Umido"],
-  "2025-11-07": ["Secco"],
-  "2025-11-08": ["Vetro", "Umido"],
-  "2025-11-09": [],
-  "2025-11-10": ["Umido"],
-  "2025-11-11": ["Carta"],
-  "2025-11-12": ["Plastica"],
-  "2025-11-13": ["Umido"],
-  "2025-11-14": ["Secco"],
-  "2025-11-15": ["Vetro", "Umido"],
-  "2025-11-16": [],
-  "2025-11-17": ["Umido"],
-  "2025-11-18": ["Carta"],
-  "2025-11-19": ["Plastica"],
-  "2025-11-20": ["Umido"],
-  "2025-11-21": ["Secco"],
-  "2025-11-22": ["Vetro", "Umido"],
-  "2025-11-23": [],
-  "2025-11-24": ["Umido"],
-  "2025-11-25": ["Carta"],
-  "2025-11-26": ["Plastica"],
-  "2025-11-27": ["Umido"],
-  "2025-11-28": ["Secco"],
-  "2025-11-29": ["Vetro", "Umido"],
-  "2025-11-30": [],
-  "2025-12-01": ["Umido"],
-  "2025-12-02": ["Carta"],
-  "2025-12-03": ["Plastica"],
-  "2025-12-04": ["Umido"],
-  "2025-12-05": ["Secco"],
-  "2025-12-06": ["Vetro", "Umido"],
-  "2025-12-07": [],
-  "2025-12-08": [],
-  "2025-12-09": ["Carta", "Umido"],
-  "2025-12-10": ["Plastica"],
-  "2025-12-11": ["Umido"],
-  "2025-12-12": ["Secco"],
-  "2025-12-13": ["Vetro", "Umido"],
-  "2025-12-14": [],
-  "2025-12-15": ["Umido"],
-  "2025-12-16": ["Carta"],
-  "2025-12-17": ["Plastica"],
-  "2025-12-18": ["Umido"],
-  "2025-12-19": ["Secco"],
-  "2025-12-20": ["Vetro", "Umido"],
-  "2025-12-21": [],
-  "2025-12-22": ["Umido"],
-  "2025-12-23": ["Carta"],
-  "2025-12-24": ["Plastica", "Umido"],
-  "2025-12-25": [],
-  "2025-12-26": ["Secco"],
-  "2025-12-27": ["Vetro", "Umido"],
-  "2025-12-28": [],
-  "2025-12-29": ["Umido"],
-  "2025-12-30": ["Carta"],
-  "2025-12-31": ["Plastica", "Umido"],
-  "2026-01-01": [],
-  "2026-01-02": ["Secco"],
-  "2026-01-03": ["Vetro", "Umido"],
-  "2026-01-04": [],
-  "2026-01-05": ["Umido"],
-  "2026-01-06": [],
-  "2026-01-07": ["Carta", "Plasticas"],
-  "2026-01-08": ["Umido"],
-  "2026-01-09": ["Secco"],
-  "2026-01-10": ["Vetro", "Umido"],
-  "2026-01-11": [],
-  "2026-01-12": ["Umido"],
-  "2026-01-13": ["Carta"],
-  "2026-01-14": ["Plastica"],
-  "2026-01-15": ["Umido"],
-  "2026-01-16": ["Secco"],
-  "2026-01-17": ["Vetro", "Umido"],
-  "2026-01-18": [],
-  "2026-01-19": ["Umido"],
-  "2026-01-20": ["Carta"],
-  "2026-01-21": ["Plastica"],
-  "2026-01-22": ["Umido"],
-  "2026-01-23": ["Secco"],
-  "2026-01-24": ["Vetro", "Umido"],
-  "2026-01-25": [],
-  "2026-01-26": ["Umido"],
-  "2026-01-27": ["Carta"],
-  "2026-01-28": ["Plastica"],
-  "2026-01-29": ["Umido"],
-  "2026-01-30": ["Secco"],
-  "2026-01-31": ["Vetro", "Umido"],
+const weeklyPattern: Record<number, string[]> = {
+  0: [],                                           // Domenica
+  1: ["Umido Organico"],                           // Lunedì
+  2: ["Carta e Cartone"],                          // Martedì
+  3: ["Plastica"],                                 // Mercoledì
+  4: ["Umido Organico"],                           // Giovedì
+  5: ["Secco Non Riciclabile"],                    // Venerdì
+  6: ["Umido Organico", "Vetro e Metalli"],        // Sabato
 };
+
+// Festività nazionali 2026–2027
+// Nota: Pasqua 2026 cade domenica (5 apr) → nessun impatto raccolta
+//       Ognissanti 2026 cade domenica (1 nov) → nessun impatto
+const italianHolidays = new Set([
+  // 2026
+  "2026-01-01", // Capodanno (Gio)
+  "2026-01-06", // Epifania (Mar)
+  "2026-04-06", // Lunedì dell'Angelo (Lun)
+  "2026-04-25", // Festa della Liberazione (Sab)
+  "2026-05-01", // Festa del Lavoro (Ven)
+  "2026-06-02", // Festa della Repubblica (Mar)
+  "2026-08-15", // Ferragosto (Sab)
+  "2026-12-08", // Immacolata Concezione (Mar)
+  "2026-12-25", // Natale (Ven)
+  "2026-12-26", // Santo Stefano (Sab)
+  // 2027
+  "2027-01-01", // Capodanno (Ven)
+  "2027-01-06", // Epifania (Mer)
+]);
+
+/** Formatta una Date come "YYYY-MM-DD" */
+const toDateStr = (d: Date): string => {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+/**
+ * Trova il primo giorno lavorativo successivo a `d`:
+ * non domenica (getDay() !== 0) e non festività.
+ */
+const nextWorkingDay = (d: Date): Date => {
+  const next = new Date(d);
+  next.setDate(next.getDate() + 1);
+  while (next.getDay() === 0 || italianHolidays.has(toDateStr(next))) {
+    next.setDate(next.getDate() + 1);
+  }
+  return next;
+};
+
+/** Aggiunge items a un giorno nel dizionario, evitando duplicati */
+const mergeItems = (data: CalendarData, dateStr: string, items: string[]): void => {
+  if (!data[dateStr]) {
+    data[dateStr] = [];
+  }
+  for (const item of items) {
+    if (!data[dateStr].includes(item)) {
+      data[dateStr].push(item);
+    }
+  }
+};
+
+function generateCalendarData(): CalendarData {
+  const data: CalendarData = {};
+  const start = new Date("2026-01-01");
+  const end = new Date("2027-01-31");
+
+  const current = new Date(start);
+  while (current <= end) {
+    const dateStr = toDateStr(current);
+    const dow = current.getDay();
+    const items = weeklyPattern[dow];
+
+    if (items && items.length > 0) {
+      if (italianHolidays.has(dateStr)) {
+        // Giorno festivo: sposta la raccolta al prossimo giorno lavorativo
+        const recovery = nextWorkingDay(current);
+        const recoveryStr = toDateStr(recovery);
+        // Solo se la data di recupero è nel range del calendario
+        if (recovery <= end) {
+          mergeItems(data, recoveryStr, items);
+        }
+      } else {
+        // Giorno normale: aggiungi (potrebbe già avere item recuperati da festività precedenti)
+        mergeItems(data, dateStr, items);
+      }
+    }
+
+    current.setDate(current.getDate() + 1);
+  }
+
+  return data;
+}
+
+export const calendarData: CalendarData = generateCalendarData();

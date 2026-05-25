@@ -5,7 +5,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { DayPicker } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
-import { buttonVariants } from "@/components/ui/button"
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
@@ -20,52 +19,42 @@ function Calendar({
       showOutsideDays={showOutsideDays}
       className={cn("p-3", className)}
       classNames={{
-        months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
-        month: "space-y-4",
-        caption: "flex justify-center pt-1 relative items-center",
-        caption_label: "text-sm font-medium",
-        nav: "space-x-1 flex items-center",
-        nav_button: cn(
-          buttonVariants({ variant: "outline" }),
-          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
-        ),
-        nav_button_previous: "absolute left-1",
-        nav_button_next: "absolute right-1",
-        table: "w-full border-collapse space-y-1",
-        head_row: "flex",
-        head_cell:
-          "text-zinc-500 rounded-md w-8 font-normal text-[0.8rem] dark:text-zinc-400",
-        row: "flex w-full mt-2",
-        cell: cn(
-          "relative p-0 text-center text-sm focus-within:relative focus-within:z-20 [&:has([aria-selected])]:bg-zinc-100 [&:has([aria-selected].day-outside)]:bg-zinc-100/50 [&:has([aria-selected].day-range-end)]:rounded-r-md dark:[&:has([aria-selected])]:bg-zinc-800 dark:[&:has([aria-selected].day-outside)]:bg-zinc-800/50",
-          props.mode === "range"
-            ? "[&:has(>.day-range-end)]:rounded-r-md [&:has(>.day-range-start)]:rounded-l-md first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md"
-            : "[&:has([aria-selected])]:rounded-md"
-        ),
-        day: cn(
-          buttonVariants({ variant: "ghost" }),
-          "h-8 w-8 p-0 font-normal aria-selected:opacity-100"
-        ),
-        day_range_start: "day-range-start",
-        day_range_end: "day-range-end",
-        day_selected:
-          "bg-zinc-50 text-zinc-900 hover:bg-zinc-900 hover:text-zinc-50 focus:bg-zinc-50 focus:text-zinc-900 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-900 dark:hover:text-zinc-900 dark:focus:bg-zinc-50 dark:focus:text-zinc-900",
-        day_today: "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-50",
-        day_outside:
-          "day-outside text-zinc-500 aria-selected:bg-zinc-100/50 aria-selected:text-zinc-500 dark:text-zinc-400 dark:aria-selected:bg-zinc-800/50 dark:aria-selected:text-zinc-400",
-        day_disabled: "text-zinc-500 opacity-50 dark:text-zinc-400",
-        day_range_middle:
-          "aria-selected:bg-zinc-100 aria-selected:text-zinc-900 dark:aria-selected:bg-zinc-800 dark:aria-selected:text-zinc-50",
-        day_hidden: "invisible",
+        // Layout
+        months: "flex flex-col sm:flex-row gap-4",
+        month: "w-full relative",
+        month_caption: "flex justify-center items-center relative pt-1 pb-2",
+        caption_label: "text-base font-semibold text-[#2D3436] capitalize",
+        nav: "absolute inset-x-0 top-1 flex justify-between items-center px-1 pointer-events-none",
+        button_previous: "pointer-events-auto h-7 w-7 flex items-center justify-center rounded-full text-[#636E72] hover:text-[#2D3436] hover:bg-[#E8F2DC] transition-colors",
+        button_next: "pointer-events-auto h-7 w-7 flex items-center justify-center rounded-full text-[#636E72] hover:text-[#2D3436] hover:bg-[#E8F2DC] transition-colors",
+        month_grid: "w-full border-collapse",
+        weekdays: "flex",
+        weekday: "text-[#95A5A6] w-9 text-center font-bold text-[0.65rem] uppercase tracking-wider pb-1",
+        weeks: "mt-1",
+        week: "flex w-full mt-1",
+        // Days
+        day: "relative p-0 text-center [&:has([aria-selected])]:bg-[#E8F2DC] [&:has([aria-selected])]:rounded-lg",
+        day_button: "h-9 w-9 p-0 font-medium rounded-lg text-[#2D3436] hover:bg-[#E8F2DC] hover:text-[#2D3436] focus:outline-none focus:ring-2 focus:ring-[#7CB518]/30 transition-colors",
+        // States — DayFlag & SelectionState keys
+        selected: "bg-[#7CB518] text-white hover:bg-[#6AA015] hover:text-white font-bold rounded-lg shadow-sm",
+        today: "bg-[#E8F2DC] text-[#4A7C00] font-bold ring-1 ring-[#7CB518]/50",
+        outside: "text-[#BDC3C7] opacity-60",
+        disabled: "text-[#DFE6E9] opacity-40 cursor-not-allowed",
+        hidden: "invisible",
+        range_start: "rounded-l-lg",
+        range_end: "rounded-r-lg",
+        range_middle: "bg-[#E8F2DC] text-[#2D3436] rounded-none",
         ...classNames,
       }}
       components={{
-        IconLeft: ({ className, ...props }) => (
-          <ChevronLeft className={cn("h-4 w-4", className)} {...props} />
-        ),
-        IconRight: ({ className, ...props }) => (
-          <ChevronRight className={cn("h-4 w-4", className)} {...props} />
-        ),
+        Chevron: ({ orientation, ...chevronProps }) =>
+          orientation === "left" ? (
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            <ChevronLeft className="h-4 w-4" {...(chevronProps as any)} />
+          ) : (
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            <ChevronRight className="h-4 w-4" {...(chevronProps as any)} />
+          ),
       }}
       {...props}
     />

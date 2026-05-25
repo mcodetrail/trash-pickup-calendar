@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm install *)",
+      "Bash(pnpm build *)",
+      "Bash(pnpm update *)",
+      "Bash(pnpm add *)",
+      "Bash(node -e \"const {DayPicker} = require\\('react-day-picker'\\); console.log\\('ok'\\)\")",
+      "Bash(pnpm dev *)",
+      "Bash(curl -s http://localhost:3000)"
+    ]
+  }
+}
