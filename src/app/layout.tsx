@@ -16,7 +16,7 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   title: "Raccolta Differenziata",
-  description: "Calendario raccolta rifiuti porta a porta — Ascoli Piceno",
+  description: "Calendario raccolta rifiuti porta a porta — Grottazzolina",
 };
 
 export default function RootLayout({

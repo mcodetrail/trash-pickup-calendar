@@ -82,6 +82,76 @@ const mergeItems = (data: CalendarData, dateStr: string, items: string[]): void 
   }
 };
 
+// ─── Eccezioni manuali ───────────────────────────────────────────────────────
+// Queste correzioni si applicano DOPO la generazione automatica del calendario.
+// Ogni eccezione sovrascrive la logica standard di recupero per le festività.
+
+const OVERRIDES = {
+  /**
+   * Rimuove item specifici da una data (generati erroneamente dall'algoritmo).
+   */
+  remove: {
+    // Festa Repubblica 2/6: Carta anticipata al 1/6 (non al 3/6)
+    "2026-06-03": ["Carta e Cartone"],
+    // Immacolata 8/12: Carta posticipata al 12/12 (non al 9/12)
+    "2026-12-09": ["Carta e Cartone"],
+    // 12/12: raccolta solo Carta+Vetro — Umido sospeso quel sabato
+    "2026-12-12": ["Umido Organico"],
+    // 24/12: solo Secco — Umido sospeso quel giorno
+    "2026-12-24": ["Umido Organico"],
+    // Natale 25/12: Secco anticipato al 24/12 + S.Stefano 26/12 operativo
+    // → rimuovere da 28/12 ciò che l'algo aveva accumulato
+    "2026-12-28": ["Secco Non Riciclabile", "Vetro e Metalli"],
+    // Capodanno 1/1/27: servizio non operativo, nessun recupero
+    "2027-01-02": ["Secco Non Riciclabile"],
+    // Epifania 6/1: Plastica posticipata al 9/1 (non al 7/1)
+    "2027-01-07": ["Plastica"],
+  } as Record<string, string[]>,
+
+  /**
+   * Aggiunge item a date specifiche (destinazioni di recupero manuali).
+   */
+  add: {
+    // Festa Repubblica 2/6: Carta anticipata al 1/6
+    "2026-06-01": ["Carta e Cartone"],
+    // Immacolata 8/12: Carta posticipata al sabato 12/12
+    "2026-12-12": ["Carta e Cartone"],
+    // Natale 25/12: Secco anticipato al 24/12
+    "2026-12-24": ["Secco Non Riciclabile"],
+    // S. Stefano 26/12: servizio operativo — raccolta normale sabato
+    "2026-12-26": ["Umido Organico", "Vetro e Metalli"],
+    // Epifania 6/1: Plastica posticipata al sabato 9/1
+    "2027-01-09": ["Plastica"],
+  } as Record<string, string[]>,
+
+  /**
+   * Sostituisce completamente il contenuto di una data.
+   */
+  set: {
+    // 31/12: eccezionalmente Secco al posto di Umido
+    "2026-12-31": ["Secco Non Riciclabile"],
+  } as Record<string, string[]>,
+};
+
+function applyOverrides(data: CalendarData): CalendarData {
+  // remove
+  for (const [dateStr, items] of Object.entries(OVERRIDES.remove)) {
+    if (data[dateStr]) {
+      data[dateStr] = data[dateStr].filter((i) => !items.includes(i));
+      if (data[dateStr].length === 0) delete data[dateStr];
+    }
+  }
+  // add
+  for (const [dateStr, items] of Object.entries(OVERRIDES.add)) {
+    mergeItems(data, dateStr, items);
+  }
+  // set
+  for (const [dateStr, items] of Object.entries(OVERRIDES.set)) {
+    data[dateStr] = [...items];
+  }
+  return data;
+}
+
 function generateCalendarData(): CalendarData {
   const data: CalendarData = {};
   const start = new Date("2026-01-01");
@@ -98,12 +168,10 @@ function generateCalendarData(): CalendarData {
         // Giorno festivo: sposta la raccolta al prossimo giorno lavorativo
         const recovery = nextWorkingDay(current);
         const recoveryStr = toDateStr(recovery);
-        // Solo se la data di recupero è nel range del calendario
         if (recovery <= end) {
           mergeItems(data, recoveryStr, items);
         }
       } else {
-        // Giorno normale: aggiungi (potrebbe già avere item recuperati da festività precedenti)
         mergeItems(data, dateStr, items);
       }
     }
@@ -111,7 +179,7 @@ function generateCalendarData(): CalendarData {
     current.setDate(current.getDate() + 1);
   }
 
-  return data;
+  return applyOverrides(data);
 }
 
 export const calendarData: CalendarData = generateCalendarData();
